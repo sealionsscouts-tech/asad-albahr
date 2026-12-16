@@ -1400,20 +1400,20 @@ body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);min-h
   <img id="lightboxImg" src="" alt=""/>
 </div>
 
-<div class="toast" id="toast">
-  <!-- FOOTER -->
-  <div style="text-align:center;padding:20px 16px 8px;border-top:1px solid rgba(33,150,243,0.1);margin-top:10px">
-    <div style="font-size:0.65rem;color:rgba(255,255,255,0.25);line-height:2">
-      <div>© جميع الحقوق محفوظة لمجموعة أسد البحار للكشافة البحرية</div>
-      <div style="color:rgba(255,255,255,0.35);margin-top:2px">فكرة وتنفيذ: <span style="color:rgba(0,180,216,0.6);font-weight:700">شادي حجاب</span></div>
-      <div style="margin-top:2px">
-        <a href="tel:01006857145" style="color:rgba(255,255,255,0.3);text-decoration:none">📞 01006857145</a>
-        &nbsp;·&nbsp;
-        <a href="mailto:shadyhegab2@gmail.com" style="color:rgba(255,255,255,0.3);text-decoration:none">✉️ shadyhegab2@gmail.com</a>
-      </div>
-    </div>
-  </div>
+<div class="toast" id="toast"></div>
 
+<!-- FOOTER -->
+<div style="text-align:center;padding:20px 16px 90px;border-top:1px solid var(--border);margin-top:10px">
+  <div style="font-size:0.68rem;color:var(--muted);line-height:2">
+    <div>© جميع الحقوق محفوظة لمجموعة أسد البحار للكشافة البحرية</div>
+    <div style="margin-top:2px">فكرة وتنفيذ: <span style="color:#0b7fa0;font-weight:700">شادي حجاب</span></div>
+    <div style="margin-top:2px">
+      <a href="tel:01006857145" style="color:var(--muted);text-decoration:none">📞 01006857145</a>
+      &nbsp;·&nbsp;
+      <a href="mailto:shadyhegab2@gmail.com" style="color:var(--muted);text-decoration:none">✉️ shadyhegab2@gmail.com</a>
+    </div>
+    <div id="siteVersion" style="margin-top:4px;font-size:0.6rem;opacity:.7">إصدار الموقع: 3.2</div>
+  </div>
 </div>
 
 <script>
@@ -2553,12 +2553,12 @@ function renderPubMems(){
         <span style="font-weight:700;color:#fff;font-size:0.88rem">${label}</span>
         <span style="background:rgba(255,255,255,0.2);color:#fff;border-radius:20px;padding:1px 8px;font-size:0.7rem;margin-right:auto">${list.length}</span>
       </div>
-      ${list.map((m,i)=>{
+      ${list.map((m,i)=>{try{
         const av=m.gender==='male'?'⛺':'🏕️';
         const meta=[m.grade,m.group,m.patrol].filter(Boolean).join(' · ');
         const vis=m.visibility||{};
         const contactBtns=[
-          vis.facebook&&m.facebook?`<a class="lbtn lbtn-fb" href="${m.facebook.startsWith('http')?esc(m.facebook):'https://'+esc(m.facebook)}" target="_blank" style="font-size:0.65rem;padding:3px 8px">👤 فيسبوك</a>`:'',
+          vis.facebook&&m.facebook?`<a class="lbtn lbtn-fb" href="${String(m.facebook).startsWith('http')?esc(m.facebook):'https://'+esc(m.facebook)}" target="_blank" style="font-size:0.65rem;padding:3px 8px">👤 فيسبوك</a>`:'',
           vis.phone&&m.phone?`<a class="lbtn lbtn-ph" href="tel:${esc(m.phone)}" style="font-size:0.65rem;padding:3px 8px">📞 ${esc(m.phone)}</a>`:'',
           vis.whatsapp&&m.whatsapp?`<a class="lbtn lbtn-wa" href="https://wa.me/${esc(m.whatsapp)}" target="_blank" style="font-size:0.65rem;padding:3px 8px">💬 واتساب</a>`:'',
           vis.email&&m.email?`<a class="lbtn" href="mailto:${esc(m.email)}" style="font-size:0.65rem;padding:3px 8px">✉️ إيميل</a>`:''
@@ -2576,7 +2576,7 @@ function renderPubMems(){
             <div class="mem-contact-btns">${contactBtns}</div>
           </div>
         </div>`;
-      }).join('')}
+      }catch(e){console.error('member card error',m&&m.id,e);return '';}}).join('')}
     </div>`;
   };
   el.innerHTML='<div class="page">'+
